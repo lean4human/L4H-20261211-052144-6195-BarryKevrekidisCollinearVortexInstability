@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052144-6195-BarryKevrekidisCollinearVortexInstability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $N\\ge 3$, consider any fixed point $q_j=(x_j,0)$ of the planar point-vortex equations below with $x_1<\\cdots<x_N$, $x_{N+1-j}=-x_j$ for all $1\\le j\\le N$, and alternating unit charges $S_j=(-1)^{j+1}$.\n\nLet $J$ be the real $2N\\times 2N$ Jacobian of the planar vector field at this fixed point, with both Cartesian coordinates of each vortex allowed to vary. Show that $J$ has exactly $N-2$ strictly positive real eigenvalues counted with algebraic multiplicity. In particular, the fixed point is linearly unstable.",
+          "title": "Barry–Kevrekidis conjecture on real instability directions of collinear vortex equilibria",
+          "value": "The conjecture gives an exact count of real growing modes for alternating collinear point-vortex equilibria of arbitrary size."
+        },
+        "zh": {
+          "statement": "对每个整数 $N\\ge 3$，取下列平面点涡方程的任一平衡构型 $q_j=(x_j,0)$。设 $x_1<\\cdots<x_N$，对所有 $1\\le j\\le N$ 有 $x_{N+1-j}=-x_j$，且单位涡旋强度按 $S_j=(-1)^{j+1}$ 交替。\n\n令 $J$ 为该平衡处平面向量场的实 $2N\\times 2N$ 雅可比矩阵，每个点涡的两个笛卡尔坐标均可扰动。证明 $J$ 恰有 $N-2$ 个严格为正的实特征值，按代数重数计。因此该平衡线性不稳定。",
+          "title": "Barry–Kevrekidis 共线点涡平衡的实不稳定方向猜想",
+          "value": "该猜想给出任意规模下符号交替的共线点涡平衡的实增长模态精确数目。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anna M. Barry",
+          "P. G. Kevrekidis"
+        ],
+        "locator": "Section Four, second subsection, Conjecture Four point Six, page thirteen of the revised preprint.",
+        "path": "README.md",
+        "prior_credit": "Barry and Kevrekidis proposed the conjecture and reported calculations for systems of three to six vortices.",
+        "revision": "7669a641ca71ba49116c0844925127939a70f606",
+        "sha256": "8120fa777ed4b367fe3d4c27ca6817239b77d8e843cb65377383b8377b31c869"
+      },
+      "state": "preparing",
+      "target_digest": "a742d6d7a6d29df39a45a5eca246ef8a4a304edd4071d490eb81d6ede859c58e"
+    }
+  }
 }
