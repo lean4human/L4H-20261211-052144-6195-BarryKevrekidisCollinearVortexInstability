@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The count starts at three, includes odd and even sizes, and has no upper bound. The excluded dipole is the stable example discussed in the paper.",
+      "clause": "size-and-order",
+      "conclusion": "For each ordered equilibrium meeting the remaining hypotheses, the subsequent spectral conclusion is required.",
+      "definitions": "A Fin label enumerates one vortex in increasing order along the horizontal axis. StrictMono means each earlier position is strictly smaller than every later one.",
+      "dependencies": "Strict order ensures all distinct-label denominators in both the equilibrium equations and their Jacobian are nonzero.",
+      "hypotheses": "The lower bound is exactly Conjecture Four point Six. Strict order represents distinct point vortices, with labels chosen in their spatial order.",
+      "nonvacuity": "The paper gives an explicit three-vortex configuration with distinct positions, so this domain has a genuine equilibrium instance.",
+      "quantifiers": "The universal quantifiers cover every natural vortex count from three onward and every real position function on the corresponding finite label set.",
+      "scope_and_credit": "This is the collinear family discussed by Barry and Kevrekidis in Section Four, second subsection, following their existence conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an odd count the middle index pairs with itself, forcing a zero position. For an even count strict ordering prevents a vortex at the origin.",
+      "clause": "central-symmetry-and-charges",
+      "conclusion": "Each symmetric alternating equilibrium is within the spectral conjecture. Reversing all charges negates the field and Jacobian, with the same spectrum by reflection across the horizontal axis.",
+      "definitions": "The reflected one-based label is the count plus one minus the original label. The exponent on the zero-based label increases by two, giving the source alternating signs.",
+      "dependencies": "The symmetry condition uses the same finite label set as the strict order, so precisely the intended reflected pairs are imposed.",
+      "hypotheses": "The arrangement is symmetric about the origin and adjacent charges alternate between positive and negative one as in the Section Four convention.",
+      "nonvacuity": "The source three-vortex example has its middle vortex at the origin and its outer vortices symmetrically placed. Relabeling and global sign reversal give the displayed convention.",
+      "quantifiers": "Every pair of finite labels whose zero-based indices sum to one less than the vortex count is covered by the symmetry condition.",
+      "scope_and_credit": "Central symmetry and alternating charges come from Conjecture Four point Five and the opening convention of Section Four. Their existence is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The omitted self-term is zero in the finite sums. Distinct positions guarantee a valid squared separation even for an odd system with a vortex at the origin.",
+      "clause": "normalized-planar-model",
+      "conclusion": "At the horizontal equilibrium the two partial derivatives along the same coordinate group vanish, while the cross-coordinate derivatives retain both precession and interactions.",
+      "definitions": "The normalized interaction derivative uses the squared horizontal separation, and the precession derivative is diagonal with entries equal to the charges.",
+      "dependencies": "The matrix entries use the source equation signs and the quotient rule at zero vertical separation. Diagonal interaction entries sum other charges and off-diagonal entries negate the column charge divided by squared separation.",
+      "hypotheses": "The source fixes the interaction coefficient at two on page three and assumes spatially constant precession on page four. A positive precession frequency can be scaled to one.",
+      "nonvacuity": "The source normalizes the three-vortex example to unit precession and finds an actual fixed point with the stated field.",
+      "quantifiers": "Both rows of the vector field apply to each vortex label, summing the contributions of all distinct other labels.",
+      "scope_and_credit": "Equations one and two in the paper are the planar particle model whose spectrum is conjectured in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulas keep an undivided equation at the middle position of an odd-sized configuration, including the origin without dividing by its coordinate.",
+      "clause": "fixed-point-equations",
+      "conclusion": "The implication asks for the instability count whenever all equilibrium equations hold, covering the fixed points specified by the paper.",
+      "definitions": "At zero vertical coordinates the horizontal velocity vanishes identically. The vertical velocity reduces to the displayed rational sum because each horizontal difference is nonzero for distinct labels.",
+      "dependencies": "Strict order eliminates collision denominators. The self-term branch implements the exclusion of the row label in the source sum.",
+      "hypotheses": "The precession term has the positive sign and coefficient equal to the row charge. In the interaction sum the numerator is the other vortex charge and the denominator is the row position minus the column position.",
+      "nonvacuity": "The original paper constructs the three-vortex fixed point and reports collinear fixed points for four, five and six vortices, providing concrete examples of the hypotheses.",
+      "quantifiers": "Each of the finite number of vortex labels must satisfy its own equilibrium equation, and all of those equations are hypotheses.",
+      "scope_and_credit": "The equation follows directly from Equation Two and matches the undivided algebraic reformulation following Conjecture Four point Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block matrix includes the transverse perturbations and zero modes even for an equilibrium at the origin. It therefore includes the rotational neutral eigenvalues of the examples.",
+      "clause": "full-cartesian-jacobian",
+      "conclusion": "Differentiating the horizontal velocity with respect to vertical positions gives the negative interaction derivative. Differentiating the vertical velocity with respect to horizontal positions gives its negative as well because the derivative of the reciprocal separation is negative.",
+      "definitions": "Writing the diagonal precession matrix as D and the interaction derivative as L, the upper-right block is minus D minus L, the lower-left block is D minus L, and both diagonal blocks are zero.",
+      "dependencies": "Block construction uses the exact finite coordinate types, squared distances, signed off-diagonal entries and charge diagonal. Conjugation by the identity on horizontal coordinates and minus identity on vertical coordinates negates the matrix.",
+      "hypotheses": "The distance denominators are nonzero at the strictly ordered horizontal equilibrium, so the field has the stated ordinary Cartesian derivatives.",
+      "nonvacuity": "The three-vortex example in the paper has a six-dimensional linearization with a real pair, an imaginary pair and two zero eigenvalues.",
+      "quantifiers": "Rows and columns each range over the disjoint union of two copies of the vortex labels, one copy for horizontal perturbations and one for vertical perturbations.",
+      "scope_and_credit": "The full particle-model Jacobian is the matrix used in the original small-vortex spectra and the general stability conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Frequency one is included as the identity scaling. Positivity excludes zero or negative scaling and preserves the ordering and the central position of an odd arrangement.",
+      "clause": "frequency-normalization",
+      "conclusion": "The rescaling preserves the number and algebraic multiplicities of strictly positive real eigenvalues, so the original conjecture has the same truth value under this normalization.",
+      "definitions": "Multiplying all equilibrium coordinates by the positive square root of the frequency produces normalized coordinates. The original Jacobian is the normalized Jacobian multiplied by the frequency.",
+      "dependencies": "Under the scaling the equilibrium equation has a common nonzero factor and the two cross blocks of the Jacobian have the common positive factor equal to the frequency.",
+      "hypotheses": "A positive constant frequency and fixed interaction coefficient ensure the interaction terms scale inversely with length and the linear precession scales directly with length.",
+      "nonvacuity": "The paper explicitly uses unit frequency for the three-vortex example and discusses the frequency scaling after the six-vortex example on page nine.",
+      "quantifiers": "The paper considers a constant positive frequency. The normalized target quantifies over every equilibrium position at unit frequency, which represents each original positive frequency after rescaling.",
+      "scope_and_credit": "The scaling law is stated in Section Three, fourth subsection, page nine of Barry and Kevrekidis, and justifies the choice of unit precession in this formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero roots, negative real roots and nonreal roots are excluded. For three vortices the count is one, and no assumption about diagonalizability or simple roots is introduced.",
+      "clause": "real-instability-count",
+      "conclusion": "The exact count is the vortex number minus two. At least one positive real eigenvalue gives a real growing solution of the linearized particle equations and establishes linear instability.",
+      "definitions": "The characteristic polynomial is a real monic polynomial. Its roots multiset records real roots with algebraic multiplicities, and the positive filter selects real growing modes.",
+      "dependencies": "The off-diagonal block form implies sign symmetry of the characteristic spectrum, including multiplicities, so positive real roots count the growing member of each real pair.",
+      "hypotheses": "The matrix is the full real Cartesian Jacobian of the specified field. The size bound ensures the right-hand natural subtraction is positive.",
+      "nonvacuity": "Pages five through nine give respectively one, two, three and four positive real eigenvalues in the displayed three- through six-vortex examples, consistent with the obligation.",
+      "quantifiers": "The equality applies to every previously specified size and every equilibrium satisfying the ordering, symmetry, alternating charge and equilibrium hypotheses.",
+      "scope_and_credit": "Conjecture Four point Six on page thirteen speaks of real instability directions. Its worked examples count real eigenvalue pairs, supporting the explicit algebraic-multiplicity convention for growing spectral modes. The source does not separately specify a repeated-root convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3dfc0d4a4273275f81e996b437fc282cd6863089a77e7ae28edf09f80736b017",
+  "repository": "lean4human/L4H-20261211-052144-6195-BarryKevrekidisCollinearVortexInstability",
+  "reviewer_operation": "site-review-9bZ6seasgDU5Kukq0_WECAOMgFiaNyfeNR1trRM-udc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README combines the primary statement of Conjecture Four point Six from Barry and Kevrekidis, arXiv revised preprint page thirteen, with the adjacent collinear family of Conjecture Four point Five and the particle equations on pages three and four. Each premise appears in the Lean target: size, ordered coordinates, reflected positions, alternating unit charges and the fixed point equations. The actual two-coordinate derivative is represented by the complete block matrix with the correct signed charge weights and squared separations. The strictly positive real root multiset count retains the exact instability number. The source examples on pages five through nine motivate counting the positive member of each real pair, with multiplicity understood spectrally. The normalization preserves the count by the stated positive frequency scaling. The separate existence and general central symmetry conjectures are independent questions. The fixed Trureturing polygon result addresses only Conjecture Four point Four and does not prove this target. Both translations and the frozen README agree on all mathematical conditions.",
+  "source_digest": "8120fa777ed4b367fe3d4c27ca6817239b77d8e843cb65377383b8377b31c869",
+  "target_id": "proposition"
+}

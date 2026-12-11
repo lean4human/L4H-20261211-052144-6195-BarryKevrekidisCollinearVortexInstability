@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $N\\ge 3$, consider any fixed point $q_j=(x_j,0)$ of the planar point-vortex equations below with $x_1<\\cdots<x_N$",
+      "id": "size-and-order",
+      "lean_fragment": "∀ (N : ℕ), 3 ≤ N → ∀ (x : Fin N → ℝ),\n      StrictMono x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x_{N+1-j}=-x_j$ for all $1\\le j\\le N$, and alternating unit charges $S_j=(-1)^{j+1}$.",
+      "id": "central-symmetry-and-charges",
+      "lean_fragment": "      (∀ i j : Fin N, i.val + j.val + 1 = N → x i = -x j) →\n      let charge : Fin N → ℝ := fun j => (-1 : ℝ) ^ (j.val + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the interaction coefficient $b=2$ and the constant precession frequency normalized to $\\Omega=1$. For $q_j=(x_j,y_j)$ and $r_{jk}^2=(x_j-x_k)^2+(y_j-y_k)^2$, the equations of motion are\n\n$$\n\\begin{aligned}\n\\dot x_j &= -S_j y_j-\\sum_{\\substack{1\\le k\\le N\\\\ k\\ne j}}S_k\\,\\frac{y_j-y_k}{r_{jk}^2},\\\\\n\\dot y_j &= S_j x_j+\\sum_{\\substack{1\\le k\\le N\\\\ k\\ne j}}S_k\\,\\frac{x_j-x_k}{r_{jk}^2}.\n\\end{aligned}\n$$",
+      "id": "normalized-planar-model",
+      "lean_fragment": "      let interaction : Matrix (Fin N) (Fin N) ℝ := fun j k =>\n        if j = k then\n          Finset.sum Finset.univ (fun l : Fin N =>\n            if l = j then 0 else charge l / (x j - x l) ^ 2)\n        else\n          -(charge k / (x j - x k) ^ 2)\n      let precession : Matrix (Fin N) (Fin N) ℝ := Matrix.diagonal charge\n      let jacobian : Matrix (Fin N ⊕ Fin N) (Fin N ⊕ Fin N) ℝ :=\n        Matrix.fromBlocks 0 (-precession - interaction) (precession - interaction) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At a strictly ordered collinear configuration, the fixed point condition reduces to\n\n$$\nS_j x_j+\\sum_{\\substack{1\\le k\\le N\\\\ k\\ne j}}\\frac{S_k}{x_j-x_k}=0\n\\qquad (1\\le j\\le N).\n$$",
+      "id": "fixed-point-equations",
+      "lean_fragment": "      (∀ j : Fin N, charge j * x j +\n        Finset.sum Finset.univ (fun k : Fin N =>\n          if k = j then 0 else charge k / (x j - x k)) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $J$ be the real $2N\\times 2N$ Jacobian of the planar vector field at this fixed point, with both Cartesian coordinates of each vortex allowed to vary.",
+      "id": "full-cartesian-jacobian",
+      "lean_fragment": "      let interaction : Matrix (Fin N) (Fin N) ℝ := fun j k =>\n        if j = k then\n          Finset.sum Finset.univ (fun l : Fin N =>\n            if l = j then 0 else charge l / (x j - x l) ^ 2)\n        else\n          -(charge k / (x j - x k) ^ 2)\n      let precession : Matrix (Fin N) (Fin N) ℝ := Matrix.diagonal charge\n      let jacobian : Matrix (Fin N ⊕ Fin N) (Fin N ⊕ Fin N) ℝ :=\n        Matrix.fromBlocks 0 (-precession - interaction) (precession - interaction) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a general positive constant $\\Omega$, multiplying the equilibrium positions by $\\sqrt{\\Omega}$ brings the equations to the normalization above. The original Jacobian eigenvalues are $\\Omega$ times the normalized eigenvalues.",
+      "id": "frequency-normalization",
+      "lean_fragment": "      let precession : Matrix (Fin N) (Fin N) ℝ := Matrix.diagonal charge",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $J$ has exactly $N-2$ strictly positive real eigenvalues counted with algebraic multiplicity. In particular, the fixed point is linearly unstable.",
+      "id": "real-instability-count",
+      "lean_fragment": "      ((Matrix.charpoly jacobian).roots.filter (fun eigenvalue : ℝ => 0 < eigenvalue)).card =\n        N - 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7669a641ca71ba49116c0844925127939a70f606",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement sets the constant positive precession frequency to one by scaling, uses collision-free ordered centrally symmetric alternating equilibria, and asks for the exact number of positive real characteristic roots with algebraic multiplicity. Its count is two less than the number of vortices.",
+      "credit": "Anna M. Barry and P. G. Kevrekidis proposed this conjecture in their 2013 paper Few-Particle Vortex Cluster Equilibria in Bose-Einstein Condensates, in Section Four, second subsection, Conjecture Four point Six. They reported supporting spectra for three through six vortices and numerical support for larger counts.",
+      "motivation": "The small point-vortex clusters in the paper exhibit an additional real growing mode each time the number of aligned alternating vortices increases by one. The conjecture asks whether this exact pattern persists for every larger cluster in the planar particle model.",
+      "statement": "For every integer $N\\ge 3$, consider any fixed point $q_j=(x_j,0)$ of the planar point-vortex equations below with $x_1<\\cdots<x_N$, $x_{N+1-j}=-x_j$ for all $1\\le j\\le N$, and alternating unit charges $S_j=(-1)^{j+1}$.\n\nLet $J$ be the real $2N\\times 2N$ Jacobian of the planar vector field at this fixed point, with both Cartesian coordinates of each vortex allowed to vary. Show that $J$ has exactly $N-2$ strictly positive real eigenvalues counted with algebraic multiplicity. In particular, the fixed point is linearly unstable.",
+      "title": "Barry–Kevrekidis conjecture on real instability directions of collinear vortex equilibria"
+    },
+    "zh": {
+      "contribution": "形式化陈述通过缩放把恒定的正进动频率归一为一，采用无碰撞、严格排序、中心对称和强度交替的共线平衡，并要求按代数重数精确计算严格为正的实特征根。所求数目恰为涡旋总数减二。",
+      "credit": "Anna M. Barry 与 P. G. Kevrekidis 在二〇一三年论文《玻色–爱因斯坦凝聚体中的少粒子涡旋团簇平衡：存在性与稳定性》第四节第二小节的猜想四点六提出此问题，给出了三至六涡旋的谱计算及更大规模的数值支持。",
+      "motivation": "论文中的小规模共线交替点涡构型显示，涡旋数每增加一个，即新增一个实增长模态。原猜想询问这一精确规律能否推广至任意更大规模的平面点涡团簇。",
+      "statement": "对每个整数 $N\\ge 3$，取下列平面点涡方程的任一平衡构型 $q_j=(x_j,0)$。设 $x_1<\\cdots<x_N$，对所有 $1\\le j\\le N$ 有 $x_{N+1-j}=-x_j$，且单位涡旋强度按 $S_j=(-1)^{j+1}$ 交替。\n\n令 $J$ 为该平衡处平面向量场的实 $2N\\times 2N$ 雅可比矩阵，每个点涡的两个笛卡尔坐标均可扰动。证明 $J$ 恰有 $N-2$ 个严格为正的实特征值，按代数重数计。因此该平衡线性不稳定。",
+      "title": "Barry–Kevrekidis 共线点涡平衡的实不稳定方向猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052144-6195-BarryKevrekidisCollinearVortexInstability",
+  "review_scope": {
+    "boundary_cases": "The dipole is outside the conjectured range. Odd sizes have a central vortex, even sizes consist of distinct opposite-position pairs, and the undivided fixed point equation is valid at the origin. Zero and imaginary eigenvalues remain possible and are outside the positive real root count.",
+    "correspondence": {
+      "conclusion": "The target requires the number of positive real characteristic roots, counted with algebraic multiplicity, to equal the size minus two. This implies linear instability. The pair-count convention is supported by the paper examples, which explicitly count the real positive-negative pairs as real instability directions.",
+      "correspondence": "The zero-based labels reproduce the source one-based charge and reflection indices. Unit positive frequency follows from the source scaling law. At the horizontal equilibrium the derivative has zero diagonal blocks, negative precession minus interaction in the upper-right block, and precession minus interaction in the lower-left block. The root multiset gives exactly the claimed spectral count.",
+      "definitions": "Equations one and two on page three define the Cartesian vector field with interaction coefficient two. Page four assumes constant precession frequency. The target writes its actual derivative at a horizontal collision-free configuration in two Cartesian blocks and counts positive roots of the characteristic polynomial.",
+      "hypotheses": "Every integer size at least three and every strictly ordered real position function are covered. Reflected labels have opposite positions, the charges alternate between positive and negative one, and every velocity vanishes via the stated collinear fixed point equations.",
+      "reviewer": "site-review-9bZ6seasgDU5Kukq0_WECAOMgFiaNyfeNR1trRM-udc",
+      "scope": "This is the independent particle-model stability conjecture following the existence conjecture. The target is conditional on the specified equilibria and includes both parities. The source uses real instability directions, and the explicit algebraic count is its spectral interpretation. The paper reports small-size evidence and states that a general proof was beyond its methods.",
+      "source_statement": "Conjecture Four point Six on paper page thirteen asserts that the collinear fixed point is unstable beginning at three vortices, with exactly two fewer real instability directions than vortices. Its immediate context is the alternating, centrally symmetric collinear equilibria of Conjecture Four point Five."
+    },
+    "dependencies": "The target uses the collision-free form of Equations one and two, the alternating unit charge convention, central symmetry, rotation and positive frequency scaling, and elementary Cartesian differentiation. The characteristic polynomial root multiset implements algebraic multiplicity. No assumption of general collinear existence or previous polygon spectral theorem is used.",
+    "domains": "Vortex counts range over natural numbers at least three. Positions and charges are real, and the doubled finite coordinate set indexes the complete real Cartesian Jacobian. Distinct positions make the source rational field smooth in a neighborhood of each fixed point.",
+    "nonvacuity": "The source provides a three-vortex equilibrium with normalized positions at zero and opposite endpoints at distance one over the square root of two, with alternating unit charges up to global reversal. It lists one real growing direction there and further equilibria and spectra for four through six vortices. The universal premise is therefore instantiated in the source. Existence at every size is the separately stated Conjecture Four point Five.",
+    "preparer": "site-publication-7669a641ca71ba49116c0844925127939a70f606",
+    "reviewer": "site-review-9bZ6seasgDU5Kukq0_WECAOMgFiaNyfeNR1trRM-udc",
+    "source_sha256": "8120fa777ed4b367fe3d4c27ca6817239b77d8e843cb65377383b8377b31c869",
+    "target_digest": "a742d6d7a6d29df39a45a5eca246ef8a4a304edd4071d490eb81d6ede859c58e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anna M. Barry",
+      "P. G. Kevrekidis"
+    ],
+    "locator": "Section Four, second subsection, Conjecture Four point Six, page thirteen of the revised preprint.",
+    "path": "README.md",
+    "prior_credit": "Barry and Kevrekidis proposed the conjecture and reported calculations for systems of three to six vortices.",
+    "revision": "7669a641ca71ba49116c0844925127939a70f606",
+    "sha256": "8120fa777ed4b367fe3d4c27ca6817239b77d8e843cb65377383b8377b31c869"
+  },
+  "source_digest": "8120fa777ed4b367fe3d4c27ca6817239b77d8e843cb65377383b8377b31c869",
+  "sources": {
+    "README.md": {
+      "sha256": "8120fa777ed4b367fe3d4c27ca6817239b77d8e843cb65377383b8377b31c869"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (N : ℕ), 3 ≤ N → ∀ (x : Fin N → ℝ),\n      StrictMono x →\n      (∀ i j : Fin N, i.val + j.val + 1 = N → x i = -x j) →\n      let charge : Fin N → ℝ := fun j => (-1 : ℝ) ^ (j.val + 2)\n      (∀ j : Fin N, charge j * x j +\n        Finset.sum Finset.univ (fun k : Fin N =>\n          if k = j then 0 else charge k / (x j - x k)) = 0) →\n      let interaction : Matrix (Fin N) (Fin N) ℝ := fun j k =>\n        if j = k then\n          Finset.sum Finset.univ (fun l : Fin N =>\n            if l = j then 0 else charge l / (x j - x l) ^ 2)\n        else\n          -(charge k / (x j - x k) ^ 2)\n      let precession : Matrix (Fin N) (Fin N) ℝ := Matrix.diagonal charge\n      let jacobian : Matrix (Fin N ⊕ Fin N) (Fin N ⊕ Fin N) ℝ :=\n        Matrix.fromBlocks 0 (-precession - interaction) (precession - interaction) 0\n      ((Matrix.charpoly jacobian).roots.filter (fun eigenvalue : ℝ => 0 < eigenvalue)).card =\n        N - 2\n",
+    "state": "preparing",
+    "target_digest": "a742d6d7a6d29df39a45a5eca246ef8a4a304edd4071d490eb81d6ede859c58e"
+  },
+  "target_id": "proposition"
+}
