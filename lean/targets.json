@@ -24,6 +24,30 @@
           "value": "该猜想给出任意规模下符号交替的共线点涡平衡的实增长模态精确数目。"
         }
       },
+      "review": {
+        "boundary_cases": "The dipole is outside the conjectured range. Odd sizes have a central vortex, even sizes consist of distinct opposite-position pairs, and the undivided fixed point equation is valid at the origin. Zero and imaginary eigenvalues remain possible and are outside the positive real root count.",
+        "correspondence": {
+          "conclusion": "The target requires the number of positive real characteristic roots, counted with algebraic multiplicity, to equal the size minus two. This implies linear instability. The pair-count convention is supported by the paper examples, which explicitly count the real positive-negative pairs as real instability directions.",
+          "correspondence": "The zero-based labels reproduce the source one-based charge and reflection indices. Unit positive frequency follows from the source scaling law. At the horizontal equilibrium the derivative has zero diagonal blocks, negative precession minus interaction in the upper-right block, and precession minus interaction in the lower-left block. The root multiset gives exactly the claimed spectral count.",
+          "definitions": "Equations one and two on page three define the Cartesian vector field with interaction coefficient two. Page four assumes constant precession frequency. The target writes its actual derivative at a horizontal collision-free configuration in two Cartesian blocks and counts positive roots of the characteristic polynomial.",
+          "hypotheses": "Every integer size at least three and every strictly ordered real position function are covered. Reflected labels have opposite positions, the charges alternate between positive and negative one, and every velocity vanishes via the stated collinear fixed point equations.",
+          "reviewer": "site-review-9bZ6seasgDU5Kukq0_WECAOMgFiaNyfeNR1trRM-udc",
+          "scope": "This is the independent particle-model stability conjecture following the existence conjecture. The target is conditional on the specified equilibria and includes both parities. The source uses real instability directions, and the explicit algebraic count is its spectral interpretation. The paper reports small-size evidence and states that a general proof was beyond its methods.",
+          "source_statement": "Conjecture Four point Six on paper page thirteen asserts that the collinear fixed point is unstable beginning at three vortices, with exactly two fewer real instability directions than vortices. Its immediate context is the alternating, centrally symmetric collinear equilibria of Conjecture Four point Five."
+        },
+        "dependencies": "The target uses the collision-free form of Equations one and two, the alternating unit charge convention, central symmetry, rotation and positive frequency scaling, and elementary Cartesian differentiation. The characteristic polynomial root multiset implements algebraic multiplicity. No assumption of general collinear existence or previous polygon spectral theorem is used.",
+        "domains": "Vortex counts range over natural numbers at least three. Positions and charges are real, and the doubled finite coordinate set indexes the complete real Cartesian Jacobian. Distinct positions make the source rational field smooth in a neighborhood of each fixed point.",
+        "evidence": {
+          "audit_sha256": "461823a0d44e620bf0cb92027d9e198f70ee9b476e00642a18dd8cf39102e2bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3dfc0d4a4273275f81e996b437fc282cd6863089a77e7ae28edf09f80736b017"
+        },
+        "nonvacuity": "The source provides a three-vortex equilibrium with normalized positions at zero and opposite endpoints at distance one over the square root of two, with alternating unit charges up to global reversal. It lists one real growing direction there and further equilibria and spectra for four through six vortices. The universal premise is therefore instantiated in the source. Existence at every size is the separately stated Conjecture Four point Five.",
+        "preparer": "site-publication-7669a641ca71ba49116c0844925127939a70f606",
+        "reviewer": "site-review-9bZ6seasgDU5Kukq0_WECAOMgFiaNyfeNR1trRM-udc",
+        "source_sha256": "8120fa777ed4b367fe3d4c27ca6817239b77d8e843cb65377383b8377b31c869",
+        "target_digest": "a742d6d7a6d29df39a45a5eca246ef8a4a304edd4071d490eb81d6ede859c58e"
+      },
       "source": {
         "authors": [
           "Anna M. Barry",
@@ -35,7 +59,7 @@
         "revision": "7669a641ca71ba49116c0844925127939a70f606",
         "sha256": "8120fa777ed4b367fe3d4c27ca6817239b77d8e843cb65377383b8377b31c869"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a742d6d7a6d29df39a45a5eca246ef8a4a304edd4071d490eb81d6ede859c58e"
     }
   }
